@@ -13,6 +13,7 @@ Route::get('/dashboard', [\App\Http\Controllers\DashboardController::class, 'ind
     ->middleware(['auth', 'verified', 'active'])->name('dashboard');
 
 Route::middleware(['auth', 'active'])->group(function () {
+    Route::get('/contacts/export/pdf', [ContactController::class, 'exportPdf'])->name('contacts.export.pdf');
     Route::resource('contacts', ContactController::class)->except('show');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

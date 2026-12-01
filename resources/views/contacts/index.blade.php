@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="flex items-center justify-between gap-4">
             <h2 class="font-semibold text-xl text-gray-800">Minha agenda</h2>
-            <a href="{{ route('contacts.create') }}" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500">Novo contato</a>
+            <div class="flex gap-2"><a href="{{ route('contacts.export.pdf') }}" class="rounded-lg bg-gray-800 px-4 py-2 text-sm font-semibold text-white hover:bg-gray-700">Exportar PDF</a><a href="{{ route('contacts.create') }}" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500">Novo contato</a></div>
         </div>
     </x-slot>
 

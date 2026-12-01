@@ -6,6 +6,7 @@ use App\Models\Contact;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class ContactController extends Controller
 {
@@ -87,5 +88,14 @@ class ContactController extends Controller
         $contact->delete();
 
         return to_route('contacts.index')->with('success', 'Contato excluído com sucesso!');
+    }
+
+    public function exportPdf()
+    {
+        $contacts = auth()->user()->contacts()->orderBy('name')->get();
+
+        return Pdf::loadView('contacts.pdf', compact('contacts'))
+            ->setPaper('a4')
+            ->download('minha-agenda.pdf');
     }
 }
