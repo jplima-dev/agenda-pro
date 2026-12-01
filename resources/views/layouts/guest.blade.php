@@ -26,5 +26,8 @@
                 {{ $slot }}
             </div>
         </div>
+        @if (session('error'))
+            <div class="fixed right-5 top-5 rounded-xl bg-red-600 px-5 py-4 text-sm font-medium text-white shadow-xl">{{ session('error') }}</div>
+        @endif
     </body>
 </html>

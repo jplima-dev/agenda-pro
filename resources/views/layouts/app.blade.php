@@ -32,5 +32,8 @@
                 {{ $slot }}
             </main>
         </div>
+        @if (session('success'))
+            <x-toast>{{ session('success') }}</x-toast>
+        @endif
     </body>
 </html>
