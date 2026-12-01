@@ -1,4 +1,5 @@
 <x-guest-layout>
+    <div class="mb-6 text-center"><h1 class="text-2xl font-bold text-gray-900">Criar conta</h1><p class="mt-1 text-sm text-gray-500">Sua conta será ativada pelo administrador</p></div>
     <form method="POST" action="{{ route('register') }}">
         @csrf
 
@@ -44,7 +45,7 @@
                 {{ __('Already registered?') }}
             </a>
 
-            <x-primary-button class="ms-4">
+            <x-primary-button class="ms-4 bg-indigo-600 hover:bg-indigo-500">
                 {{ __('Register') }}
             </x-primary-button>
         </div>

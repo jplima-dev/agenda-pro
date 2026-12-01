@@ -1,4 +1,5 @@
 <x-guest-layout>
+    <div class="mb-6 text-center"><h1 class="text-2xl font-bold text-gray-900">AgendaPro</h1><p class="mt-1 text-sm text-gray-500">Entre para cuidar da sua agenda</p></div>
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
@@ -32,14 +33,14 @@
             </label>
         </div>
 
-        <div class="flex items-center justify-end mt-4">
+        <div class="flex items-center justify-between mt-4">
             @if (Route::has('password.request'))
                 <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
                     {{ __('Forgot your password?') }}
                 </a>
             @endif
 
-            <x-primary-button class="ms-3">
+            <x-primary-button class="ms-3 bg-indigo-600 hover:bg-indigo-500">
                 {{ __('Log in') }}
             </x-primary-button>
         </div>
